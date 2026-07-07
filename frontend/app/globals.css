@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --canvas: 246 247 249;
+  --surface: 255 255 255;
+  --ink: 20 24 31;
+  --muted: 91 100 114;
+  --border: 227 230 235;
+  --accent: 42 92 224;
+  --accent-soft: 227 234 253;
+  --amber: 232 150 61;
+  --success: 30 142 90;
+  --danger: 196 67 43;
+}
+
+.dark {
+  --canvas: 15 18 24;
+  --surface: 24 28 36;
+  --ink: 236 238 242;
+  --muted: 148 156 170;
+  --border: 42 47 58;
+  --accent: 96 137 255;
+  --accent-soft: 32 41 66;
+  --amber: 232 160 84;
+  --success: 66 176 126;
+  --danger: 224 104 84;
+}
+
+* {
+  border-color: rgb(var(--border));
+}
+
+body {
+  background-color: rgb(var(--canvas));
+  color: rgb(var(--ink));
+}
+
+::selection {
+  background-color: rgb(var(--accent-soft));
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: rgb(var(--border));
+  border-radius: 9999px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
